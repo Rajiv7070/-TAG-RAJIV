@@ -1,0 +1,1801 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>#TAG RAJIV | Dairy & Chicken</title>
+  <style>
+    :root {
+      --navy: #123b70;
+      --blue: #1769aa;
+      --sky: #eaf4ff;
+      --ink: #18324d;
+      --muted: #61758a;
+      --white: #fff;
+      --line: #dce8f4;
+      --green: #16834a;
+      --gold: #f3b64d;
+      --shadow: 0 12px 34px rgba(18, 59, 112, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f7ff 100%);
+      color: var(--ink);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 700;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .top {
+      background: var(--navy);
+      color: white;
+      padding: 10px 5%;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 17px 5%;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 3px 16px rgba(18,59,112,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.7px;
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--blue);
+    }
+    .nav-actions {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+    .primary { background: var(--blue); color: white; }
+    .outline {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+    .hero {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 52px 5%;
+      border-radius: 28px;
+      background: linear-gradient(115deg, #103768, #1b70b7);
+      color: white;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.08), transparent 50%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #c8e5ff;
+      font-weight: 800;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.03;
+      margin: 14px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .hero p {
+      color: #e0efff;
+      max-width: 520px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero .primary {
+      background: white;
+      color: var(--navy);
+      box-shadow: 0 10px 22px rgba(6, 23, 45, 0.15);
+    }
+    .hero-art {
+      font-size: 120px;
+      text-align: center;
+      filter: drop-shadow(0 18px 20px rgba(0, 28, 61, 0.35));
+      position: relative;
+      z-index: 1;
+    }
+    .stats {
+      max-width: 1180px;
+      margin: 18px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 0 5%;
+    }
+    .stat {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .stat .num {
+      display: block;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .stat .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 30px 5% 55px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin: 34px 0 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(26px, 3vw, 34px);
+    }
+    .section-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+    }
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 18px;
+    }
+    .filter-btn {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .product {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .stack-list {
+      display: grid;
+      gap: 12px;
+    }
+    .admin-order {
+      background: #f8fbff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 6px;
+    }
+    .product .pic {
+      height: 118px;
+      border-radius: 14px;
+      background: var(--sky);
+      display: grid;
+      place-items: center;
+      font-size: 60px;
+      overflow: hidden;
+    }
+    .product .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .discount-tag {
+      color: #b42318;
+      background: #fff0ed;
+    }
+    .price del {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      margin-right: 7px;
+    }
+    .price strong {
+      color: #b42318;
+    }
+    .product .tag {
+      display: inline-block;
+      width: fit-content;
+      margin-top: 12px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #edf7f0;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .product h3 {
+      margin: 12px 0 4px;
+      font-size: 22px;
+      color: var(--navy);
+    }
+    .product .desc {
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 40px;
+      line-height: 1.6;
+    }
+    .price {
+      font-size: 21px;
+      color: var(--navy);
+      font-weight: 900;
+      margin: 14px 0 12px;
+    }
+    .price small {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .product button { width: 100%; margin-top: auto; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .feature {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+    }
+    .feature .emoji {
+      font-size: 32px;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .feature b {
+      display: block;
+      margin: 8px 0;
+      color: var(--navy);
+      font-size: 18px;
+    }
+    .feature span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .how-grid, .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+    .quick-grid {
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 10px;
+    }
+    .step-box, .quick-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: white;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .step-box h3, .quick-box h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 20px;
+    }
+    .step-box p, .quick-box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 13px;
+    }
+    .quick-box {
+      background: linear-gradient(135deg, #ffffff, #edf7ff);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .quick-box:hover { transform: translateY(-2px); }
+    .quick-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .faq-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-top: 26px;
+    }
+    .faq-box details {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .faq-box details:first-child { border-top: 0; }
+    .faq-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      list-style: none;
+    }
+    .faq-box summary::-webkit-details-marker { display: none; }
+    .faq-box p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 10px 0 0;
+      font-size: 13px;
+    }
+    .promo {
+      background: linear-gradient(135deg, #fdf4dc, #fffaf0);
+      border: 1px solid #f5dba1;
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .promo strong {
+      display: block;
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .promo span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .promise-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-top: 30px;
+    }
+    .promise-box, .areas-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .promise-box {
+      background: linear-gradient(135deg, #f9fdff, #eef7ff);
+    }
+    .promise-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .promise-item {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .promise-item b { display: block; color: var(--navy); margin-bottom: 4px; }
+    .area-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .area-pills span {
+      background: var(--sky);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+    .review {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .stars { color: var(--gold); letter-spacing: 2px; font-size: 18px; }
+    .review p { color: var(--muted); line-height: 1.7; }
+    .review strong { color: var(--navy); }
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .contact-box, .map-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .contact-box .row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 16px 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .contact-box .dot {
+      width: 38px;
+      height: 38px;
+      background: var(--sky);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .map-box {
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+      background: linear-gradient(135deg, #eaf6ff, #f8fbff);
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .map-box .map-emoji { font-size: 64px; }
+    footer {
+      background: #0d2e56;
+      color: #e4f1ff;
+      padding: 28px 5%;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 12px;
+      flex-wrap: wrap;
+    }
+    .social-links a {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .social-links a:hover { background: rgba(255, 255, 255, 0.22); }
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 60;
+      background: #25d366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: 0 18px 30px rgba(37, 211, 102, 0.32);
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 27, 50, 0.72);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.show { display: flex; }
+    .order-reference {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--sky);
+      overflow-wrap: anywhere;
+    }
+    .panel {
+      background: white;
+      border-radius: 22px;
+      padding: 22px;
+      width: min(640px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+    }
+    .panel h2 { margin-top: 0; color: var(--navy); }
+    .field {
+      display: grid;
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .field label { font-size: 13px; font-weight: 700; }
+    .field input, .field select {
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 10px;
+      width: 100%;
+      background: white;
+    }
+    .cartline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+      gap: 10px;
+    }
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty button {
+      padding: 5px 10px;
+      background: var(--sky);
+      color: var(--navy);
+    }
+    .total {
+      font-size: 20px;
+      font-weight: 900;
+      text-align: right;
+      margin: 15px 0;
+      color: var(--navy);
+    }
+    .admin-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) 90px 95px 90px;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .admin-row input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .admin-product-info {
+      min-width: 0;
+    }
+    .admin-photo-controls {
+      display: grid;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .admin-photo-controls input[type="file"] {
+      font-size: 11px;
+      padding: 5px;
+    }
+    .admin-photo-controls label {
+      font-size: 11px;
+    }
+    .admin-photo-controls label input {
+      width: auto;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .close {
+      float: right;
+      background: #edf4fb;
+      color: var(--navy);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    :root {
+      --navy: #123b70;
+      --blue: #1769aa;
+      --sky: #eaf4ff;
+      --ink: #18324d;
+      --muted: #61758a;
+      --line: #dce8f4;
+      --green: #16834a;
+      --gold: #f3b64d;
+      --shadow: 0 12px 34px rgba(18, 59, 112, 0.10);
+    }
+    body { background: linear-gradient(180deg, #f8fbff 0%, #f1f7ff 100%); }
+    .top { background: #123b70; }
+    .nav {
+      padding-top: 13px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid rgba(220,232,244,.8);
+    }
+    .brand { color: #123b70; }
+    .brand small { color: #1769aa; }
+    .nav-actions { flex-wrap: wrap; justify-content: flex-end; }
+    .nav-actions button { padding: 10px 13px; font-size: 13px; }
+    .primary { background: #1769aa; }
+    .outline { border-color: #dce8f4; }
+    .hero {
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(200,229,255,.22), transparent 34%),
+        linear-gradient(115deg, #103768, #1b70b7);
+      border-radius: 30px;
+      min-height: 390px;
+      padding: 58px 6%;
+    }
+    .hero h1 { letter-spacing: -1.7px; }
+    .hero-art {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      width: 250px;
+      height: 250px;
+      justify-self: center;
+      display: grid;
+      place-items: center;
+      font-size: 88px;
+    }
+    .hero .outline { background: white; border-color: white; color: #123b70; }
+    .stat, .product, .feature, .review, .contact-box, .map-box, .promise-box, .areas-box, .step-box, .quick-box, .faq-box {
+      border-color: #dce8f4;
+      box-shadow: 0 12px 32px rgba(18,59,112,.06);
+    }
+    .stat, .product, .feature, .review, .contact-box, .map-box { border-radius: 22px; }
+    .product { transition: transform .2s ease, box-shadow .2s ease; }
+    .product:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(18,59,112,.12); }
+    .product .pic { background: linear-gradient(135deg,#eaf4ff,#f8fbff); }
+    .product h3, .section-head h2, .feature b, .step-box h3, .quick-box strong, .review strong { color: #123b70; }
+    .filter-btn.active { background: #123b70; border-color: #123b70; }
+    .promo {
+      background: linear-gradient(120deg,#eaf4ff,#f8fbff);
+      border-color: #dce8f4;
+      padding: 25px 28px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      grid-template-rows: 190px 190px;
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .gallery-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #eaf4ff;
+      box-shadow: var(--shadow);
+    }
+    .gallery-card:first-child { grid-row: span 2; }
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .gallery-card:hover img { transform: scale(1.05); }
+    .gallery-card::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent,rgba(13,36,64,.78));
+      pointer-events: none;
+    }
+    .gallery-caption {
+      position: absolute;
+      z-index: 1;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      color: white;
+      font-weight: 800;
+      font-size: 16px;
+      text-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    .contact-wrap { grid-template-columns: 1fr 1fr; }
+    .contact-box { padding: 26px; }
+    .contact-box .row {
+      padding: 14px 0;
+      border-bottom: 1px solid #edf3fa;
+      margin: 0;
+    }
+    .contact-box .row:last-of-type { border-bottom: 0; }
+    .contact-box .row strong { display: inline-block; color: #123b70; margin-bottom: 3px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .contact-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .map-box {
+      position: relative;
+      overflow: hidden;
+      min-height: 330px;
+      text-align: center;
+      background:
+        linear-gradient(0deg,rgba(13,46,86,.68),rgba(13,46,86,.12)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85") center/cover,
+        #dce8f4;
+      color: white;
+    }
+    .map-box > div { position: relative; z-index: 1; }
+    .map-box .map-emoji { font-size: 46px; }
+    .map-box p { margin: 8px 0 18px; font-weight: 500; }
+    .map-box a { display: inline-block; background: white; color: #123b70; border-radius: 12px; padding: 11px 16px; }
+    .floating-wa {
+      width: auto;
+      height: auto;
+      min-height: 58px;
+      padding: 0 19px;
+      border-radius: 999px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      background: linear-gradient(135deg,#20c96a,#0ba856);
+      box-shadow: 0 12px 28px rgba(20,170,86,.32);
+      animation: wa-pulse 2.8s ease-out infinite;
+    }
+    .wa-icon { font-size: 24px; line-height: 1; }
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 12px 28px rgba(20,170,86,.30), 0 0 0 0 rgba(37,211,102,.24); }
+      50% { box-shadow: 0 12px 28px rgba(20,170,86,.30), 0 0 0 10px rgba(37,211,102,0); }
+    }
+    .modal { backdrop-filter: blur(7px); }
+    .panel {
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 28px 80px rgba(7,25,15,.24);
+    }
+    #cartModal .panel { width: min(700px, 100%); }
+    #cartModal .checkout-kicker {
+      color: #1769aa;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+    #cartModal .panel h2 { font-size: 28px; letter-spacing: -.5px; margin-bottom: 6px; }
+    #cartModal .checkout-intro { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+    #cartModal .checkout-section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #123b70;
+      font-size: 16px;
+      margin: 22px 0 10px;
+    }
+    #cartModal .checkout-section-title span {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #eaf4ff;
+      color: #1769aa;
+      font-size: 13px;
+    }
+    .checkout-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 14px;
+    }
+    .checkout-fields .field-wide { grid-column: 1 / -1; }
+    #cartModal .field { margin: 8px 0; }
+    #cartModal .field label { color: #3a4b3d; }
+    #cartModal .field input, #cartModal .field select {
+      min-height: 47px;
+      border-color: #dce8f4;
+      background: #fbfdff;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    #cartModal .field input:focus, #cartModal .field select:focus {
+      outline: 3px solid rgba(23,105,170,.13);
+      border-color: #79b4e2;
+    }
+    #cartItems:empty { display: none; }
+    .cartline { padding: 13px 0; }
+    #cartModal .total {
+      background: #eaf4ff;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 17px;
+      text-align: left;
+    }
+    #cartModal .checkout-actions { display: flex; gap: 10px; margin-top: 16px; }
+    #cartModal .checkout-actions button { min-height: 48px; }
+    #placeOnlineOrderButton { box-shadow: 0 9px 18px rgba(23,105,170,.18); }
+    #cartModal .close { border-radius: 50%; width: 38px; height: 38px; padding: 0; }
+    @media (max-width: 980px) {
+      .nav-actions { overflow-x: auto; flex-wrap: nowrap; max-width: 70%; }
+      .nav-actions button { white-space: nowrap; }
+      .promise-grid { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 190px 150px 150px; }
+      .gallery-card:first-child { grid-column: 1 / -1; grid-row: auto; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .map-box { min-height: 260px; }
+    }
+    @media (max-width: 560px) {
+      .hero { margin: 14px 12px 0; padding: 38px 22px; border-radius: 24px; }
+      .hero-art { width: 170px; height: 170px; font-size: 60px; }
+      .nav { align-items: flex-start; gap: 10px; }
+      .nav-actions { max-width: 62%; }
+      .stats { gap: 10px; }
+      .stat { padding: 17px 12px; }
+      .gallery-grid { gap: 10px; grid-template-rows: 170px 130px 130px; }
+      .gallery-card { border-radius: 15px; }
+      .gallery-caption { left: 12px; bottom: 12px; font-size: 14px; }
+      .floating-wa { width: 58px; height: 58px; min-height: 58px; padding: 0; justify-content: center; border-radius: 50%; }
+      .floating-wa .wa-label { display: none; }
+      .panel { padding: 20px; border-radius: 21px; }
+      .checkout-fields { grid-template-columns: 1fr; }
+      .checkout-fields .field-wide { grid-column: auto; }
+      #cartModal .checkout-actions { flex-direction: column-reverse; }
+    }
+    @media (max-width: 980px) {
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .reviews { grid-template-columns: 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero p { max-width: 100%; }
+      .cta-row { justify-content: center; }
+      .hero-art { font-size: 90px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .products, .features, .stats { grid-template-columns: 1fr; }
+      .admin-row { grid-template-columns: 1fr 1fr; }
+      .admin-product-info { grid-column: 1 / -1; }
+      .brand { font-size: 19px; }
+      .nav { padding: 13px 4%; }
+      .nav-actions button { padding: 9px 11px; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .promo { align-items: flex-start; }
+      .floating-wa { width: 54px; height: 54px; font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <span>📍 Chandaupur, Manjhi, Chapra, Bihar · PIN 841209</span>
+    <span>📞 7070738143 · Dairy & Chicken at your doorstep</span>
+  </div>
+
+  <nav class="nav">
+    <div class="brand">#TAG RAJIV<small>DAIRY & FRESH CHICKEN</small></div>
+    <div class="nav-actions">
+      <button class="outline" onclick="window.location.href='/customer-profile'">Customer Profile</button>
+      <button class="outline" onclick="window.location.href='/customer-login'">Customer Login</button>
+      <button class="outline" onclick="window.location.href='/track'">Track Order</button>
+      <button class="outline" onclick="window.location.href='/agent'">Delivery Agent</button>
+      <button class="outline" onclick="window.location.href='/admin'">Admin</button>
+      <button class="primary" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Trusted local dairy shop in Chapra</div>
+      <h1>Pure Dairy & Fresh Chicken,<br>Delivered Fast.</h1>
+      <p>
+        From daily milk and paneer to chicken, eggs and fresh essentials, #TAG RAJIV brings quality items to your doorstep in Chapra with quick ordering and reliable service.
+      </p>
+      <div class="cta-row">
+        <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+        <button class="outline" onclick="window.open('https://wa.me/917070738143','_blank')">Call / WhatsApp</button>
+      </div>
+    </div>
+    <div class="hero-art">🥛 🍗</div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><span class="num">500+</span><div class="label">Happy Families</div></div>
+    <div class="stat"><span class="num">Daily</span><div class="label">Home Delivery</div></div>
+    <div class="stat"><span class="num">100%</span><div class="label">Freshness Check</div></div>
+    <div class="stat"><span class="num">Fast</span><div class="label">Order Response</div></div>
+  </div>
+
+  <main class="wrap">
+    <div class="section-head" id="shop">
+      <div>
+        <h2>Our Products</h2>
+        <p>Fresh essentials for daily home needs</p>
+      </div>
+      <span class="hint">Fresh stock and honest pricing from the shop.</span>
+    </div>
+
+    <div class="filters" id="filters"></div>
+    <div class="products" id="products"></div>
+
+    <div class="promo">
+      <div>
+        <strong>Daily Milk Subscription</strong>
+        <span>Reliable monthly milk supply for homes, families and daily kitchen needs.</span>
+      </div>
+      <button class="primary" onclick="openCart(); document.getElementById('delivery').value='Daily subscription enquiry';">Book Subscription</button>
+    </div>
+
+    <div class="promise-grid">
+      <div class="promise-box">
+        <div class="section-head" style="margin:0 0 10px;">
+          <div>
+            <h2>Freshness Promise</h2>
+            <p>Built around trust, hygiene and daily supply reliability</p>
+          </div>
+        </div>
+        <div class="promise-list">
+          <div class="promise-item"><b>100% Fresh</b> Products are selected and delivered with daily quality checks.</div>
+          <div class="promise-item"><b>Clean Handling</b> We focus on hygiene and safe storage from shop to home.</div>
+          <div class="promise-item"><b>Quick Support</b> WhatsApp and calls help you confirm orders without delay.</div>
+          <div class="promise-item"><b>Family Ready</b> Suitable for homes, guest needs and regular daily essentials.</div>
+        </div>
+      </div>
+
+      <div class="areas-box">
+        <div class="section-head" style="margin:0 0 10px;">
+          <div>
+            <h2>Delivery Areas</h2>
+            <p>Serving nearby local communities</p>
+          </div>
+        </div>
+        <div class="area-pills">
+          <span>Chapra Market</span>
+          <span>Bypass Road</span>
+          <span>Gandhi Chowk</span>
+          <span>Station Road</span>
+          <span>Local Colony</span>
+          <span>Nearby Villages</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>How It Works</h2>
+        <p>Fast and easy ordering in three steps</p>
+      </div>
+    </div>
+
+    <div class="how-grid">
+      <div class="step-box">
+        <div class="step-num">1</div>
+        <h3>Choose Products</h3>
+        <p>Select your dairy needs, chicken, eggs or milk plan from the catalog.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">2</div>
+        <h3>Add to Cart</h3>
+        <p>Adjust quantity and review items before sending your final order.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">3</div>
+        <h3>Place your order online</h3>
+        <p>Your order is saved online. WhatsApp confirmation is optional.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Quick Picks</h2>
+        <p>Most requested items for daily home use</p>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <div class="quick-box" onclick="addToCart('milk')"><strong>🥛 Milk</strong><p>Fresh & daily</p></div>
+      <div class="quick-box" onclick="addToCart('paneer')"><strong>🧀 Paneer</strong><p>Soft and rich</p></div>
+      <div class="quick-box" onclick="addToCart('chicken')"><strong>🍗 Chicken</strong><p>Fresh stock</p></div>
+      <div class="quick-box" onclick="addToCart('milk-plan')"><strong>📦 Plan</strong><p>Monthly supply</p></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Why Choose Us</h2>
+        <p>Local trust, freshness and quick services</p>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <span class="emoji">🚚</span>
+        <b>Home Delivery</b>
+        <span>Fast doorstep delivery for dairy and chicken orders in and around Chapra.</span>
+      </div>
+      <div class="feature">
+        <span class="emoji">🥛</span>
+        <b>Fresh Daily Supply</b>
+        <span>Only clean, fresh and carefully stored products for your family needs.</span>
+      </div>
+      <div class="feature">
+        <span class="emoji">📲</span>
+        <b>Online Booking</b>
+        <span>Place your order online, then optionally contact the shop on WhatsApp.</span>
+      </div>
+      <div class="feature">
+        <span class="emoji">✅</span>
+        <b>Local Trusted Shop</b>
+        <span>Honest pricing, good service and dependable product quality for daily use.</span>
+      </div>
+    </div>
+
+    <div class="faq-box">
+      <div class="section-head" style="margin:0 0 10px;">
+        <div>
+          <h2>FAQs</h2>
+          <p>Common customer questions</p>
+        </div>
+      </div>
+      <details open>
+        <summary>Do you deliver fresh milk daily?</summary>
+        <p>Yes, daily and scheduled supply options are available depending on your location and requirement.</p>
+      </details>
+      <details>
+        <summary>How do I place an order?</summary>
+        <p>Add products to your cart and place the order online. Your order ID lets you check its status; WhatsApp contact is optional.</p>
+      </details>
+      <details>
+        <summary>Is chicken and dairy quality checked?</summary>
+        <p>Yes, we focus on freshness, safe handling and quick delivery for all orders.</p>
+      </details>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Customer Love</h2>
+        <p>What local customers say about us</p>
+      </div>
+    </div>
+
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>“Milk and paneer quality is very good. Delivery is fast and service is polite. Highly recommended.”</p>
+        <strong>Rohit Kumar</strong>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>“Their chicken is fresh and I really like the easy ordering process. The shop also responds quickly.”</p>
+        <strong>Pooja Sharma</strong>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>“Daily milk plan is very convenient for my family. Good customer support and reliable service.”</p>
+        <strong>Vikas Singh</strong>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>A Fresh Look at Our Shop</h2>
+        <p>Everyday essentials, carefully selected for your family</p>
+      </div>
+    </div>
+
+    <div class="gallery-grid" aria-label="Fresh dairy and farm products gallery">
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Fresh milk and dairy products" loading="lazy">
+        <span class="gallery-caption">Fresh dairy, every day</span>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="A glass of fresh milk" loading="lazy">
+        <span class="gallery-caption">Daily milk essentials</span>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1587486913049-53fc88980cfc?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Fresh eggs ready for the kitchen" loading="lazy">
+        <span class="gallery-caption">Farm-fresh eggs</span>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Fresh chicken for family meals" loading="lazy">
+        <span class="gallery-caption">Fresh chicken selection</span>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Freshly prepared paneer dish" loading="lazy">
+        <span class="gallery-caption">Goodness for every meal</span>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Contact & Location</h2>
+        <p>We’re nearby and ready to help with your order</p>
+      </div>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="contact-box">
+        <div class="row">
+          <div class="dot">📍</div>
+          <div><strong>Find our shop</strong><br>Chandaupur, Manjhi, Chapra, Bihar 841209</div>
+        </div>
+        <div class="row">
+          <div class="dot">📞</div>
+          <div><strong>Call or WhatsApp</strong><br>+91 70707 38143</div>
+        </div>
+        <div class="row">
+          <div class="dot">🕒</div>
+          <div><strong>Business hours</strong><br>Morning to evening · Contact us to confirm today’s availability</div>
+        </div>
+        <div class="contact-actions">
+          <a class="primary" href="tel:+917070738143">📞 Call the shop</a>
+          <a class="outline" href="https://wa.me/917070738143" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="map-box">
+        <div>
+          <div class="map-emoji">📍</div>
+          <div>#TAG RAJIV · Chandaupur</div>
+          <p>Chandaupur, Manjhi, Chapra, Bihar 841209</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Chandaupur%2C+Manjhi%2C+Chapra%2C+Bihar+841209" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <b>#TAG RAJIV</b><br>
+    Online Dairy & Chicken Shop · Chapra, Bihar 841209<br>
+    Call / WhatsApp: 7070738143<br>
+    <div class="social-links" aria-label="Social media links">
+      <a href="https://www.instagram.com/rajiv-singh-1x/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Chandaupur%2C+Manjhi%2C+Chapra%2C+Bihar+841209" target="_blank" rel="noopener noreferrer">Google</a>
+    </div>
+    <span class="hint">Product availability, delivery charges and final order confirmation are subject to shop confirmation.</span>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/917070738143" target="_blank" rel="noopener noreferrer" aria-label="Chat with #TAG RAJIV on WhatsApp">
+    <span class="wa-icon" aria-hidden="true">💬</span><span class="wa-label">Chat with us</span>
+  </a>
+
+  <div class="modal" id="cartModal">
+    <div class="panel">
+      <button class="close" onclick="closeModal('cartModal')">✕</button>
+      <div class="checkout-kicker">Fresh essentials · Chapra delivery</div>
+      <h2>Your Booking Cart</h2>
+      <p class="checkout-intro">Review your items and tell us where to deliver. The shop will confirm availability and delivery.</p>
+      <div id="cartItems"></div>
+      <div class="total" id="cartTotal">Total: ₹0</div>
+
+      <h3 class="checkout-section-title"><span>1</span> Your delivery details</h3>
+      <div class="checkout-fields">
+        <div class="field">
+          <label for="custName">Your name</label>
+          <input id="custName" autocomplete="name" placeholder="Enter your name" />
+        </div>
+        <div class="field">
+          <label for="custPhone">Mobile number</label>
+          <input id="custPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" />
+        </div>
+        <div class="field field-wide">
+          <label for="custAddress">Delivery address</label>
+          <input id="custAddress" autocomplete="street-address" placeholder="House, street, area, Chapra" />
+        </div>
+      </div>
+      <h3 class="checkout-section-title"><span>2</span> Delivery & payment</h3>
+      <div class="checkout-fields">
+        <div class="field">
+          <label for="delivery">Preferred delivery time</label>
+          <select id="delivery">
+            <option>As soon as possible (confirm with shop)</option>
+            <option>Morning delivery</option>
+            <option>Evening delivery</option>
+            <option>Daily subscription enquiry</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="deliveryZone">Delivery area</label>
+          <select id="deliveryZone" onchange="renderCart()">
+            <option value="within_city">Within city</option>
+            <option value="nearby_village">Nearby village</option>
+            <option value="outside_city">Outside city</option>
+          </select>
+        </div>
+        <div class="field field-wide">
+          <label for="paymentMethod">Payment method</label>
+          <select id="paymentMethod" onchange="updatePaymentMethodHint()">
+            <option value="cash_on_delivery">Cash on delivery</option>
+            <option value="upi">UPI (pay now)</option>
+          </select>
+          <span class="hint" id="paymentMethodHint">Pay cash when your order is delivered.</span>
+        </div>
+      </div>
+
+      <div class="checkout-actions">
+        <button class="outline" style="flex:1" onclick="clearCart()">Clear Cart</button>
+        <button class="primary" id="placeOnlineOrderButton" style="flex:2" onclick="sendOrder()">Place Order Online</button>
+      </div>
+      <p class="hint">Your booking is saved online. The shop will confirm it; WhatsApp is optional.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="bookingSuccessModal">
+    <div class="panel">
+      <button class="close" onclick="closeModal('bookingSuccessModal')">✕</button>
+      <h2>Online booking received</h2>
+      <p>Your order has been saved. Keep this order ID to check its status.</p>
+      <div class="order-reference">
+        <span class="hint">Order ID</span><br />
+        <strong id="bookingOrderId"></strong>
+      </div>
+      <p><strong>Payment:</strong> <span id="bookingPaymentMethod">Cash on delivery — pay when delivered</span></p>
+      <div id="upiPaymentDetails" class="order-reference" hidden>
+        <p>Pay <strong id="upiPaymentAmount"></strong> using UPI:</p>
+        <p>UPI ID: <strong id="bookingUpiId"></strong></p>
+        <button class="primary" style="width:100%" onclick="openUpiApp()">Pay with UPI app</button>
+        <p class="hint">Payment stays pending until the shop verifies it. Do not mark it paid yourself.</p>
+      </div>
+      <p class="hint">The order is pending shop confirmation. Track it with your order ID or mobile number. To download the itemized bill, open Customer Bills with this order ID and mobile number.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="outline" style="flex:1" onclick="window.location.href='/track'">Track Order</button>
+        <button class="outline" style="flex:1" onclick="window.location.href='/customer-login'">Customer Bill</button>
+        <button class="primary" style="flex:1" onclick="openBookingWhatsApp()">WhatsApp (optional)</button>
+      </div>
+      <button class="outline" style="width:100%; margin-top:10px" onclick="closeModal('bookingSuccessModal')">Done</button>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal">
+    <div class="panel">
+      <button class="close" onclick="closeModal('adminModal')">✕</button>
+      <h2>Admin · Manage Products</h2>
+      <p class="hint">Edit prices, discounts, photos, and availability below. Changes are saved to the backend database.</p>
+      <div id="adminProducts"></div>
+      <button class="primary" style="width:100%;margin-top:15px" onclick="saveAdmin()">Save Changes</button>
+
+      <div style="margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px;">
+        <h3 style="margin:0 0 12px; color: var(--navy);">Recent orders</h3>
+        <div id="adminOrders" class="stack-list"></div>
+      </div>
+
+      <p class="hint">Products, prices, and availability are stored in the SQLite database on this server.</p>
+    </div>
+  </div>
+
+  <script>
+    const defaults = [
+      { id: 'milk', name: 'Milk', emoji: '🥛', category: 'Dairy', desc: 'Fresh, hygienically handled cow milk with natural creaminess; packed and delivered daily for consistent taste and purity.', price: 60, unit: 'per litre', available: true },
+      { id: 'dahi', name: 'Dahi', emoji: '🥣', category: 'Dairy', desc: 'Freshly set, thick and creamy curd made for smooth texture and a naturally tangy taste.', price: 80, unit: 'per kg', available: true },
+      { id: 'paneer', name: 'Paneer', emoji: '🧀', category: 'Dairy', desc: 'Soft, fresh paneer with clean dairy flavor, rich protein and a smooth texture that holds its shape while cooking.', price: 360, unit: 'per kg', available: true },
+      { id: 'butter', name: 'Butter', emoji: '🧈', category: 'Dairy', desc: 'Rich, creamy desi butter with a fresh aroma, smooth consistency and hygienic cold storage.', price: 55, unit: 'per 100 g', available: true },
+      { id: 'ghee', name: 'Ghee', emoji: '🫙', category: 'Dairy', desc: 'Pure, aromatic ghee with a rich flavor and traditional grainy texture for everyday cooking.', price: 650, unit: 'per litre', available: true },
+      { id: 'chicken', name: 'Chicken', emoji: '🍗', category: 'Chicken', desc: 'Fresh, well-cleaned chicken with hygienic handling, firm texture and natural taste; cut according to your order.', price: 220, unit: 'per kg', available: true },
+      { id: 'eggs', name: 'Eggs', emoji: '🥚', category: 'Chicken', desc: 'Farm-fresh eggs selected for clean shells, consistent size and dependable freshness for daily use.', price: 90, unit: 'per dozen', available: true },
+      { id: 'milk-plan', name: 'Daily Milk Plan', emoji: '📦', category: 'Subscription', desc: 'Reliable daily milk service with fresh quality, consistent quantity and convenient scheduled doorstep delivery.', price: 1800, unit: 'per month', available: true }
+    ];
+
+    let products = [];
+    let cart = {};
+    let selectedCategory = 'All';
+    let pendingWhatsAppUrl = '';
+    let pendingUpiUri = '';
+
+    function money(n) {
+      return '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    function discountedPrice(product) {
+      if (product.price === null) return null;
+      const discountPercent = Number(product.discountPercent) || 0;
+      return Math.round(Number(product.price) * (100 - discountPercent)) / 100;
+    }
+
+    function productPriceLabel(product) {
+      if (product.price === null) return 'Price on request';
+      const finalPrice = discountedPrice(product);
+      return Number(product.discountPercent) > 0
+        ? `<del>${money(product.price)}</del><strong>${money(finalPrice)}</strong>`
+        : money(finalPrice);
+    }
+
+    async function fetchJson(url, options = {}) {
+      const response = await fetch(url, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options
+      });
+
+      if (!response.ok) {
+        let message = 'Request failed';
+        try {
+          const data = await response.json();
+          if (data && data.error) message = data.error;
+        } catch (error) {
+          // ignore JSON parse failure
+        }
+        throw new Error(message);
+      }
+
+      return response.json();
+    }
+
+    async function loadProducts() {
+      try {
+        products = await fetchJson('/api/products');
+      } catch (error) {
+        console.error(error);
+        products = defaults;
+      }
+      if (!products || !products.length) {
+        products = defaults;
+      }
+    }
+
+    function renderFilters() {
+      const categories = ['All', ...new Set(products.map(p => p.category))];
+      document.getElementById('filters').innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === selectedCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">${cat}</button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const list = products.filter(p => p.available && (selectedCategory === 'All' || p.category === selectedCategory));
+      document.getElementById('products').innerHTML = list.length
+        ? list.map(p => `
+          <article class="product">
+            <div class="pic">${p.image ? `<img src="${p.image}" alt="${p.name}">` : p.emoji}</div>
+            <span class="tag">${p.category}</span>
+            ${Number(p.discountPercent) > 0 ? `<span class="tag discount-tag">${Number(p.discountPercent)}% OFF</span>` : ''}
+            <h3>${p.name}</h3>
+            <div class="desc">${p.desc}</div>
+            <div class="price">${productPriceLabel(p)} <small>${p.unit}</small></div>
+            <button class="primary" onclick="addToCart('${p.id}')">Add to Cart</button>
+          </article>
+        `).join('')
+        : '<p>Products currently unavailable in this category. Please contact the shop.</p>';
+      updateCount();
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCount();
+      openCart();
+    }
+
+    function updateCount() {
+      const total = Object.values(cart).reduce((a, b) => a + b, 0);
+      document.getElementById('cartCount').textContent = total;
+    }
+
+    function openCart() {
+      renderCart();
+      updatePaymentMethodHint();
+      document.getElementById('cartModal').classList.add('show');
+    }
+
+    function updatePaymentMethodHint() {
+      const method = document.getElementById('paymentMethod').value;
+      document.getElementById('paymentMethodHint').textContent = method === 'upi'
+        ? 'UPI payment opens after the order is saved; the shop will verify it manually.'
+        : 'Pay cash when your order is delivered.';
+    }
+
+    function computeDeliveryCharge(total) {
+      const zone = document.getElementById('deliveryZone') ? document.getElementById('deliveryZone').value : 'within_city';
+      const normalizedZone = String(zone).trim().toLowerCase().replace(/\s+/g, '_');
+      const baseCharge = {
+        within_city: 40,
+        nearby_village: 60,
+        outside_city: 90
+      }[normalizedZone] || 40;
+
+      if (Number(total) >= 1200) return 0;
+      return baseCharge;
+    }
+
+    function renderCart() {
+      const rows = products.filter(p => cart[p.id]);
+      const cartItems = document.getElementById('cartItems');
+
+      cartItems.innerHTML = rows.length
+        ? rows.map(p => `
+          <div class="cartline">
+            <div>
+              <b>${p.emoji} ${p.name}</b>
+              <div class="hint">${productPriceLabel(p)} · ${p.unit}</div>
+            </div>
+            <div class="qty">
+              <button onclick="changeQty('${p.id}', -1)">−</button>
+              ${cart[p.id]}
+              <button onclick="changeQty('${p.id}', 1)">+</button>
+            </div>
+            <b>${p.price === null ? 'Confirm price' : money(discountedPrice(p) * cart[p.id])}</b>
+          </div>
+        `).join('')
+        : '<p>Your cart is empty. Add some dairy products first.</p>';
+
+      const hasUnpriced = rows.some(p => p.price === null);
+      const subtotal = rows.reduce((sum, p) => sum + (p.price === null ? 0 : discountedPrice(p) * cart[p.id]), 0);
+      const deliveryCharge = rows.length ? computeDeliveryCharge(subtotal) : 0;
+      const total = subtotal + deliveryCharge;
+      document.getElementById('cartTotal').textContent = hasUnpriced ? 'Total: Price to be confirmed' : 'Subtotal: ' + money(subtotal) + ' · Delivery: ' + money(deliveryCharge) + ' · Final: ' + money(total);
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+      updateCount();
+    }
+
+    function clearCart() {
+      cart = {};
+      renderCart();
+      updateCount();
+    }
+
+    async function sendOrder() {
+      const rows = products.filter(p => cart[p.id]);
+      if (!rows.length) {
+        alert('Please add products to your cart.');
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const delivery = document.getElementById('delivery').value;
+      const paymentMethod = document.getElementById('paymentMethod').value;
+
+      if (!name || !/^\d{10}$/.test(phone) || !address) {
+        alert('Please enter your name, valid 10-digit mobile number and delivery address.');
+        return;
+      }
+
+      const subtotal = rows.reduce((sum, p) => sum + (p.price === null ? 0 : discountedPrice(p) * cart[p.id]), 0);
+      const hasUnpriced = rows.some(p => p.price === null);
+      const deliveryZone = document.getElementById('deliveryZone').value;
+      const deliveryCharge = hasUnpriced ? 0 : computeDeliveryCharge(subtotal);
+      const total = subtotal + deliveryCharge;
+
+      const payload = {
+        id: Date.now().toString() + Math.random().toString(16).slice(2),
+        customerName: name,
+        customerPhone: phone,
+        customerAddress: address,
+        deliveryPreference: delivery,
+        paymentMethod,
+        deliveryZone,
+        deliveryCharge,
+        items: rows.map((p) => ({
+          id: p.id,
+          name: p.name,
+          quantity: cart[p.id],
+          unit: p.unit,
+          price: discountedPrice(p),
+          originalPrice: p.price,
+          discountPercent: Number(p.discountPercent) || 0
+        })),
+        total: subtotal,
+        createdAt: new Date().toISOString(),
+        confirmed: false
+      };
+
+      const submitButton = document.getElementById('placeOnlineOrderButton');
+      submitButton.disabled = true;
+      let savedOrder;
+      try {
+        savedOrder = await fetchJson('/api/orders', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        if (!savedOrder.id) throw new Error('The server did not return an order ID.');
+      } catch (error) {
+        console.error(error);
+        alert('Could not save the order. Please try again.');
+        return;
+      } finally {
+        submitButton.disabled = false;
+      }
+
+      const orderId = savedOrder.id;
+      const lines = rows.map(p => {
+        const itemPrice = p.price === null ? 'price to confirm' : money(discountedPrice(p));
+        const itemTotal = p.price === null ? '' : ` = ${money(discountedPrice(p) * cart[p.id])}`;
+        return `${p.name}: ${cart[p.id]} × ${p.unit} @ ${itemPrice}${itemTotal}`;
+      }).join('\n');
+
+      const deliveryLabel = (deliveryZone || 'within_city').replace(/_/g, ' ');
+      const paymentLabel = paymentMethod === 'upi' ? 'UPI (payment pending shop verification)' : 'Cash on delivery';
+      const msg = `Hello #TAG RAJIV, I placed an online booking.\nOrder ID: ${orderId}\nPayment: ${paymentLabel}\n\n${lines}\n\nItems total: ${hasUnpriced ? 'To be confirmed by shop' : money(subtotal)}\nDelivery zone: ${deliveryLabel}\nDelivery charge: ${hasUnpriced ? 'To be confirmed by shop' : money(deliveryCharge)}\nEstimated total: ${hasUnpriced ? 'To be confirmed by shop' : money(total)}\n\nCustomer: ${name}\nMobile: ${phone}\nAddress: ${address}\nDelivery: ${delivery}\n\nPlease confirm availability, delivery charges and order.`;
+
+      pendingWhatsAppUrl = 'https://wa.me/917070738143?text=' + encodeURIComponent(msg);
+      pendingUpiUri = savedOrder.upiUri || '';
+      clearCart();
+      closeModal('cartModal');
+      document.getElementById('bookingOrderId').textContent = orderId;
+      document.getElementById('bookingPaymentMethod').textContent = paymentMethod === 'upi'
+        ? 'UPI — pending shop verification'
+        : 'Cash on delivery — pay when delivered';
+      document.getElementById('upiPaymentDetails').hidden = paymentMethod !== 'upi';
+      if (paymentMethod === 'upi') {
+        document.getElementById('bookingUpiId').textContent = savedOrder.upiId || '';
+        document.getElementById('upiPaymentAmount').textContent = money(savedOrder.total);
+      }
+      document.getElementById('bookingSuccessModal').classList.add('show');
+    }
+
+    function openUpiApp() {
+      if (pendingUpiUri) {
+        window.location.href = pendingUpiUri;
+      }
+    }
+
+    function openBookingWhatsApp() {
+      if (pendingWhatsAppUrl) {
+        window.open(pendingWhatsAppUrl, '_blank', 'noopener');
+      }
+    }
+
+    function renderAdminProducts() {
+      document.getElementById('adminProducts').innerHTML = products.map(p => `
+        <div class="admin-row">
+          <div class="admin-product-info">
+            <b>${p.emoji} ${p.name}</b>
+            <div class="admin-photo-controls">
+              <input type="file" id="image-${p.id}" accept="image/*" aria-label="${p.name} photo">
+              <label><input type="checkbox" id="remove-image-${p.id}"> Remove current photo</label>
+            </div>
+          </div>
+          <input type="number" min="0" step="1" id="price-${p.id}" value="${p.price === null ? '' : p.price}" placeholder="Price" aria-label="${p.name} price">
+          <input type="number" min="0" max="100" step="1" id="discount-${p.id}" value="${Number(p.discountPercent) || 0}" placeholder="Discount %" aria-label="${p.name} discount percentage">
+          <label style="font-size:12px"><input type="checkbox" id="avail-${p.id}" ${p.available ? 'checked' : ''}> Available</label>
+        </div>
+      `).join('');
+    }
+
+    function readProductImage(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type.startsWith('image/')) {
+          reject(new Error('Please select an image file.'));
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          reject(new Error('Choose an image smaller than 5 MB.'));
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read the selected image.'));
+        reader.onload = () => {
+          const image = new Image();
+          image.onerror = () => reject(new Error('Could not open the selected image.'));
+          image.onload = () => {
+            const maxDimension = 800;
+            const scale = Math.min(1, maxDimension / Math.max(image.width, image.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+            const context = canvas.getContext('2d');
+            if (!context) {
+              reject(new Error('Could not process the selected image.'));
+              return;
+            }
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+            if (dataUrl.length > 900000) {
+              reject(new Error('The processed image is too large. Choose a smaller image.'));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          image.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function renderAdminOrders() {
+      try {
+        const orders = await fetchJson('/api/orders');
+        const adminOrders = document.getElementById('adminOrders');
+
+        if (!orders.length) {
+          adminOrders.innerHTML = '<p class="hint">No orders yet.</p>';
+          return;
+        }
+
+        adminOrders.innerHTML = orders.map((order) => {
+          const items = (order.items || []).map(item => `${item.name || item.id} x${item.quantity || 1}`).join(', ');
+          return `
+            <div class="admin-order">
+              <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
+                <div>
+                  <b>${order.customerName}</b>
+                  <div class="hint">${new Date(order.createdAt).toLocaleString('en-IN')}</div>
+                </div>
+                <span class="tag" style="background:${order.confirmed ? '#edf7f0' : '#fff5db'}; color:${order.confirmed ? 'var(--green)' : '#a76a00'};">${order.confirmed ? 'Confirmed' : 'Pending'}</span>
+              </div>
+              <div class="hint">${order.customerPhone} · ${order.deliveryPreference}</div>
+              <div class="hint">${items || 'No items'}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:10px;">
+                <b>${money(order.total || 0)}</b>
+                <button class="${order.confirmed ? 'outline' : 'primary'}" onclick="confirmOrder('${order.id}')" ${order.confirmed ? 'disabled' : ''}>${order.confirmed ? 'Confirmed' : 'Confirm'}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (error) {
+        console.error(error);
+        document.getElementById('adminOrders').innerHTML = '<p class="hint">Could not load orders.</p>';
+      }
+    }
+
+    async function confirmOrder(orderId) {
+      try {
+        await fetchJson('/api/orders/' + orderId + '/confirm', { method: 'PATCH' });
+        await renderAdminOrders();
+      } catch (error) {
+        console.error(error);
+        alert('Could not confirm this order.');
+      }
+    }
+
+    async function saveAdmin() {
+      let updatedProducts;
+      try {
+        updatedProducts = await Promise.all(products.map(async (p) => {
+          const imageFile = document.getElementById('image-' + p.id).files[0];
+          const removeImage = document.getElementById('remove-image-' + p.id).checked;
+          return {
+            ...p,
+            price: document.getElementById('price-' + p.id).value.trim() === ''
+              ? null
+              : Math.max(0, Number(document.getElementById('price-' + p.id).value) || 0),
+            discountPercent: Math.min(100, Math.max(0, Number(document.getElementById('discount-' + p.id).value) || 0)),
+            image: imageFile ? await readProductImage(imageFile) : (removeImage ? '' : (p.image || '')),
+            available: document.getElementById('avail-' + p.id).checked
+          };
+        }));
+      } catch (error) {
+        alert(error.message);
+        return;
+      }
+
+      try {
+        await fetchJson('/api/products', {
+          method: 'PUT',
+          body: JSON.stringify(updatedProducts)
+        });
+      } catch (error) {
+        console.error(error);
+        alert('Could not save product changes. Please try again.');
+        return;
+      }
+
+      products = updatedProducts;
+      renderFilters();
+      renderProducts();
+      closeModal('adminModal');
+      alert('Product changes saved in the backend database.');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    async function initApp() {
+      await loadProducts();
+      renderFilters();
+      renderProducts();
+      try {
+        const profile = JSON.parse(localStorage.getItem('customerProfile') || 'null');
+        if (profile) {
+          document.getElementById('custName').value = profile.name || '';
+          document.getElementById('custPhone').value = profile.phone || '';
+          document.getElementById('custAddress').value = profile.address || '';
+        }
+      } catch (error) {
+        console.error('Failed to load saved customer profile:', error);
+      }
+    }
+
+    initApp();
+  </script>
+  <div style="position:fixed; right:12px; bottom:12px; z-index:9999; display:flex; gap:8px; padding:7px; background:#fff; border:1px solid #dbe6f2; border-radius:999px; box-shadow:0 8px 24px rgba(13,46,86,.18);">
+    <a href="https://www.instagram.com/rajiv-singh-1x/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#833ab4; font-weight:800; padding:6px 8px;">Instagram</a>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#1877f2; font-weight:800; padding:6px 8px;">Facebook</a>
+  </div>
+</body>
+</html>

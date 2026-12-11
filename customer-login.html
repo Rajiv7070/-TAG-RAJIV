@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Login | Tag Rajiv</title>
+  <style>
+    :root {
+      --navy: #123b70;
+      --blue: #1769aa;
+      --sky: #eaf4ff;
+      --ink: #18324d;
+      --muted: #61758a;
+      --white: #fff;
+      --line: #dce8f4;
+      --green: #16834a;
+      --danger: #c53a3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      background: linear-gradient(180deg, #f7fbff 0%, #eff5ff 100%);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 18px 40px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 12px 34px rgba(18, 59, 112, 0.10);
+      padding: 24px;
+    }
+    h1 {
+      color: var(--navy);
+      margin: 0 0 10px;
+      font-size: clamp(30px, 5vw, 42px);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 160px;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    input, button {
+      font: inherit;
+    }
+    input {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      width: 100%;
+    }
+    button {
+      min-height: 48px;
+      background: var(--blue);
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 24px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .invoice {
+      background: #f8fbff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .invoice-header, .invoice-details {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .invoice-header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+    }
+    .invoice-header h2, .invoice-header p { margin: 4px 0; }
+    .invoice-kicker, .invoice-details label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .invoice-order-meta { text-align: right; }
+    .invoice-order-meta strong, .invoice-order-meta span { display: block; margin-bottom: 5px; }
+    .invoice-details { padding: 16px 0; }
+    .invoice-details section { min-width: 0; }
+    .invoice-details label, .invoice-details strong, .invoice-details span { display: block; }
+    .invoice-details strong { margin: 5px 0; }
+    .invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    .invoice-table th, .invoice-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 8px;
+      text-align: left;
+    }
+    .invoice-table th:last-child, .invoice-table td:last-child { text-align: right; }
+    .invoice-table tfoot th, .invoice-table tfoot td { border-bottom: 0; }
+    .invoice-table .invoice-grand-total { color: var(--navy); font-size: 17px; }
+    .invoice-note { margin: 16px 0 0; }
+    .invoice-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .invoice-actions button { flex: 1; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .status-tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin-bottom: 12px;
+    }
+    .status-pending { background: #fff6d2; color: #996800; }
+    .status-confirmed { background: #eafbf0; color: var(--green); }
+    .status-preparing { background: #e4f0ff; color: var(--blue); }
+    .status-out_for_delivery { background: #f0e7ff; color: #5d3bab; }
+    .status-delivered { background: #dff8ee; color: #0d7f52; }
+    .status-cancelled { background: #fde9e9; color: var(--danger); }
+    @media (max-width: 700px) {
+      .row { grid-template-columns: 1fr; }
+      .invoice-header, .invoice-details { flex-direction: column; }
+      .invoice-order-meta { text-align: left; }
+      .invoice-table { font-size: 12px; }
+      .invoice-table th, .invoice-table td { padding: 8px 4px; }
+    }
+    @media print {
+      @page { margin: 14mm; }
+      body * { visibility: hidden !important; }
+      #invoice, #invoice * { visibility: visible !important; }
+      #invoice {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        padding: 0;
+      }
+      .invoice-actions { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <h1>Customer Bills</h1>
+      <p class="meta">Enter your order ID and mobile number to view, print, or download your itemized bill.</p>
+
+      <div class="row">
+        <input id="orderId" placeholder="Order ID" />
+        <input id="phone" placeholder="10-digit mobile number" inputmode="numeric" />
+        <button onclick="customerLogin()">Login</button>
+      </div>
+
+      <p class="meta" style="margin-top:16px;">
+        No profile yet? <a href="/customer-profile">Create a customer profile</a>
+      </p>
+
+      <div id="result" class="result"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script>
+    const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+    let currentInvoiceId = 'order';
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    async function customerLogin() {
+      const orderId = document.getElementById('orderId').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!orderId || !phone) {
+        alert('Please enter your order ID and mobile number.');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/customer/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId, phone })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Login failed');
+        if (!data.order) throw new Error('Order details were not returned.');
+        renderOrder(data.order);
+      } catch (error) {
+        const result = document.getElementById('result');
+        result.replaceChildren();
+        const message = document.createElement('p');
+        message.className = 'meta';
+        message.textContent = error.message || 'Login failed.';
+        result.appendChild(message);
+      }
+    }
+
+    function renderOrder(order) {
+      const status = String(order.status || 'pending').toLowerCase();
+      const validStatuses = ['pending', 'confirmed', 'preparing', 'out_for_delivery', 'delivered', 'cancelled'];
+      const statusClass = validStatuses.includes(status) ? status : 'pending';
+      const orderId = String(order.id || 'order');
+      currentInvoiceId = orderId.replace(/[^a-zA-Z0-9_-]/g, '') || 'order';
+      const orderDate = new Date(order.createdAt);
+      const dateText = Number.isNaN(orderDate.getTime()) ? '—' : orderDate.toLocaleString('en-IN');
+      const total = Number.isFinite(Number(order.total)) ? Number(order.total) : 0;
+      const deliveryCharge = Number.isFinite(Number(order.deliveryCharge)) ? Math.max(0, Number(order.deliveryCharge)) : 0;
+      const subtotal = Math.max(0, total - deliveryCharge);
+      const paymentMethod = String(order.paymentMethod || 'cash_on_delivery').replace(/_/g, ' ');
+      const paymentStatus = String(order.paymentStatus || 'due_on_delivery').replace(/_/g, ' ');
+      const items = Array.isArray(order.items) ? order.items : [];
+      const itemRows = items.map((item) => {
+        const quantityValue = Number(item.quantity ?? 1);
+        const quantity = Number.isFinite(quantityValue) && quantityValue > 0 ? quantityValue : 1;
+        const unit = String(item.unit || '');
+        const hasPrice = item.price !== null && item.price !== undefined && item.price !== '' &&
+          Number.isFinite(Number(item.price)) && Number(item.price) >= 0;
+        const unitPrice = hasPrice ? Number(item.price) : 0;
+        const quantityText = `${quantity.toLocaleString('en-IN')}${unit ? ` ${escapeHtml(unit)}` : ''}`;
+        const rateText = hasPrice ? `${money(unitPrice)}${unit ? ` / ${escapeHtml(unit)}` : ''}` : 'Price to confirm';
+        const amountText = hasPrice ? money(unitPrice * quantity) : '—';
+        return `
+          <tr>
+            <td>${escapeHtml(item.name || item.id || 'Item')}</td>
+            <td>${quantityText}</td>
+            <td>${rateText}</td>
+            <td>${amountText}</td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="4">No item details available.</td></tr>';
+
+      document.getElementById('result').innerHTML = `
+        <div id="invoice" class="invoice">
+          <div class="invoice-header">
+            <div>
+              <span class="invoice-kicker">Customer bill</span>
+              <h2>#TAG RAJIV</h2>
+              <p>Dairy &amp; Fresh Chicken</p>
+              <p class="meta">Chandaupur, Manjhi, Chapra, Bihar · PIN 841209</p>
+            </div>
+            <div class="invoice-order-meta">
+              <strong>INVOICE</strong>
+              <span>Order ID: ${escapeHtml(orderId)}</span>
+              <span class="meta">${escapeHtml(dateText)}</span>
+            </div>
+          </div>
+          <div class="invoice-details">
+            <section>
+              <label>Bill to</label>
+              <strong>${escapeHtml(order.customerName || 'Customer')}</strong>
+              <span>${escapeHtml(order.customerPhone || '')}</span>
+              <span>${escapeHtml(order.customerAddress || '')}</span>
+            </section>
+            <section>
+              <label>Order &amp; payment</label>
+              <strong class="status-tag status-${statusClass}">${escapeHtml(status.replace(/_/g, ' '))}</strong>
+              <span>Payment: ${escapeHtml(paymentMethod)}</span>
+              <span>Payment status: ${escapeHtml(paymentStatus)}</span>
+              <span>Delivery: ${escapeHtml(order.deliveryPreference || 'As soon as possible')} · ${escapeHtml(String(order.deliveryZone || 'within_city').replace(/_/g, ' '))}</span>
+            </section>
+          </div>
+          <table class="invoice-table">
+            <thead>
+              <tr><th>Product</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+            </thead>
+            <tbody>${itemRows}</tbody>
+            <tfoot>
+              <tr><th colspan="3">Items subtotal</th><td>${money(subtotal)}</td></tr>
+              <tr><th colspan="3">Delivery charge</th><td>${money(deliveryCharge)}</td></tr>
+              <tr class="invoice-grand-total"><th colspan="3">Total payable</th><td>${money(total)}</td></tr>
+            </tfoot>
+          </table>
+          <p class="meta invoice-note">Payment is complete only when the status above is marked paid. Thank you for shopping locally.</p>
+        </div>
+        <div class="invoice-actions">
+          <button onclick="downloadInvoice()">Download PDF Bill</button>
+          <button type="button" onclick="printInvoice()">Print Bill</button>
+        </div>
+      `;
+    }
+
+    async function downloadInvoice() {
+      const element = document.getElementById('invoice');
+      if (!element) return;
+
+      if (typeof window.html2canvas !== 'function' || !window.jspdf) {
+        alert('PDF tools could not load. Use Print Bill and choose Save as PDF.');
+        return;
+      }
+
+      try {
+        const canvas = await window.html2canvas(element, { scale: 2, backgroundColor: '#ffffff' });
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
+        const imageWidth = pdf.internal.pageSize.getWidth() - 20;
+        const imageHeight = canvas.height * imageWidth / canvas.width;
+        const maxImageHeight = pdf.internal.pageSize.getHeight() - 20;
+        const scale = Math.min(1, maxImageHeight / imageHeight);
+        pdf.addImage(imgData, 'JPEG', 10, 10, imageWidth * scale, imageHeight * scale);
+        pdf.save(`tag-rajiv-invoice-${currentInvoiceId}.pdf`);
+      } catch (error) {
+        console.error('Invoice PDF generation failed:', error);
+        alert('Could not generate the PDF. Use Print Bill and choose Save as PDF.');
+      }
+    }
+
+    function printInvoice() {
+      if (!document.getElementById('invoice')) return;
+      window.print();
+    }
+  </script>
+  <div style="position:fixed; right:12px; bottom:12px; z-index:9999; display:flex; gap:8px; padding:7px; background:#fff; border:1px solid #dbe6f2; border-radius:999px; box-shadow:0 8px 24px rgba(13,46,86,.18);">
+    <a href="https://www.instagram.com/rajiv-singh-1x/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#833ab4; font-weight:800; padding:6px 8px;">Instagram</a>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#1877f2; font-weight:800; padding:6px 8px;">Facebook</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Agent Dashboard | Tag Rajiv</title>
+  <style>
+    :root {
+      --navy: #123b70;
+      --blue: #1769aa;
+      --sky: #eaf4ff;
+      --ink: #18324d;
+      --muted: #61758a;
+      --white: #fff;
+      --line: #dce8f4;
+      --green: #16834a;
+      --danger: #c53a3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      background: linear-gradient(180deg, #f7fbff 0%, #eef5ff 100%);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 30px auto;
+      padding: 0 16px 30px;
+    }
+    .header {
+      background: var(--navy);
+      color: white;
+      border-radius: 18px;
+      padding: 18px 18px 14px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 12px 34px rgba(18, 59, 112, 0.10);
+      margin-top: 14px;
+    }
+    select, button {
+      font: inherit;
+    }
+    select {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    button {
+      background: var(--blue);
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+    }
+    button.secondary {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+    .task {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      background: #f8fbff;
+    }
+    .meta { color: var(--muted); font-size: 13px; }
+    .status-tag {
+      display: inline-block;
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin-top: 8px;
+    }
+    .status-pending { background: #fff6d2; color: #996800; }
+    .status-confirmed { background: #eafbf0; color: var(--green); }
+    .status-preparing { background: #e4f0ff; color: var(--blue); }
+    .status-out_for_delivery { background: #f0e7ff; color: #5d3bab; }
+    .status-delivered { background: #dff8ee; color: #0d7f52; }
+    .status-cancelled { background: #fde9e9; color: var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Delivery Agent</h1>
+      <div class="meta">Track active orders and update status in real time</div>
+    </div>
+
+    <div class="card" id="loginCard">
+      <label for="agentSelect">Delivery agent</label>
+      <select id="agentSelect">
+        <option value="Ravi Kumar">Ravi Kumar</option>
+        <option value="Amit Singh">Amit Singh</option>
+        <option value="Suresh Yadav">Suresh Yadav</option>
+      </select>
+      <label for="agentPin">Agent PIN</label>
+      <input id="agentPin" type="password" inputmode="numeric" autocomplete="current-password"
+        style="width:100%; min-height:44px; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:10px;" />
+      <button onclick="loginAgent()">Sign in</button>
+      <p class="meta">Your administrator must configure a personal PIN before you can sign in.</p>
+    </div>
+
+    <div class="card" id="agentControls" hidden>
+      <strong id="signedInAgent"></strong>
+      <button onclick="startLocationSharing()">Start live location sharing</button>
+      <button class="secondary" onclick="stopLocationSharing()">Stop location sharing</button>
+      <div id="locationStatus" class="meta" style="margin-top:8px;">Location is off.</div>
+      <button class="secondary" onclick="logoutAgent()">Sign out</button>
+    </div>
+
+    <div id="taskList"></div>
+  </div>
+
+  <script>
+    const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+    let locationWatchId = null;
+    let lastLocationSentAt = 0;
+
+    function statusText(status) {
+      return String(status || 'pending').replace(/_/g, ' ');
+    }
+
+    async function fetchJson(url, options = {}) {
+      const response = await fetch(url, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options
+      });
+      if (!response.ok) {
+        let msg = 'Request failed';
+        try {
+          const err = await response.json();
+          if (err && err.error) msg = err.error;
+        } catch (e) {}
+        throw new Error(msg);
+      }
+      return response.json();
+    }
+
+    function escapeHtml(value) {
+      return String(value || '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function showAgentDashboard(agent) {
+      document.getElementById('loginCard').hidden = true;
+      document.getElementById('agentControls').hidden = false;
+      document.getElementById('signedInAgent').textContent = `Signed in: ${agent}`;
+    }
+
+    async function loginAgent() {
+      const agentName = document.getElementById('agentSelect').value;
+      const pin = document.getElementById('agentPin').value;
+      try {
+        const result = await fetchJson('/api/agent/login', {
+          method: 'POST',
+          body: JSON.stringify({ agentName, pin })
+        });
+        document.getElementById('agentPin').value = '';
+        showAgentDashboard(result.agent);
+        await loadTasks();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function loadTasks() {
+      const result = await fetchJson('/api/agent/orders');
+      showAgentDashboard(result.agent);
+      const tasks = result.orders || [];
+
+      const list = document.getElementById('taskList');
+      if (!tasks.length) {
+        list.innerHTML = '<div class="card"><p class="meta">No active orders for this agent.</p></div>';
+        return;
+      }
+
+      list.innerHTML = tasks.map((order) => {
+        const statusClass = 'status-' + (order.status || 'pending');
+        return `
+          <div class="card task" data-order-id="${escapeHtml(order.id)}">
+            <div><strong>${escapeHtml(order.customerName)}</strong> · ${escapeHtml(order.customerPhone)}</div>
+            <div class="meta">${escapeHtml(order.customerAddress)}</div>
+            <div class="meta">Order: ${escapeHtml(order.id)}</div>
+            <div class="meta">Items: ${escapeHtml((order.items || []).map((item) => `${item.name || item.id} x${item.quantity || 1}`).join(', ') || 'No items')}</div>
+            <div class="meta">Total: ${money(order.total || 0)}</div>
+            <div class="meta">Payment: ${escapeHtml((order.paymentMethod || 'cash_on_delivery').replace(/_/g, ' '))}</div>
+            <div class="meta">Payment status: ${escapeHtml((order.paymentStatus || 'due_on_delivery').replace(/_/g, ' '))}</div>
+            <span class="status-tag ${escapeHtml(statusClass)}">${escapeHtml(statusText(order.status))}</span>
+            <select class="nextStatus" style="margin-top: 12px;">
+              <option value="out_for_delivery">Out for delivery</option>
+              <option value="delivered">Delivered</option>
+            </select>
+            <button onclick="updateTask(this)">Update Task</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function updateTask(button) {
+      const taskCard = button.closest('[data-order-id]');
+      const orderId = taskCard.dataset.orderId;
+      const status = taskCard.querySelector('.nextStatus').value;
+      try {
+        await fetchJson('/api/agent/orders/' + encodeURIComponent(orderId) + '/status', {
+          method: 'PATCH',
+          body: JSON.stringify({ status })
+        });
+        alert('Status updated successfully.');
+        await loadTasks();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function startLocationSharing() {
+      if (!navigator.geolocation) {
+        document.getElementById('locationStatus').textContent = 'This device does not support location sharing.';
+        return;
+      }
+      if (locationWatchId !== null) return;
+
+      document.getElementById('locationStatus').textContent = 'Waiting for location permission...';
+      locationWatchId = navigator.geolocation.watchPosition(async (position) => {
+        const now = Date.now();
+        if (now - lastLocationSentAt < 15000) return;
+        lastLocationSentAt = now;
+        try {
+          await fetchJson('/api/agent/location', {
+            method: 'PUT',
+            body: JSON.stringify({
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+              accuracy: position.coords.accuracy
+            })
+          });
+          document.getElementById('locationStatus').textContent = `Sharing live location (accuracy about ${Math.round(position.coords.accuracy)} m).`;
+        } catch (error) {
+          document.getElementById('locationStatus').textContent = error.message;
+        }
+      }, (error) => {
+        locationWatchId = null;
+        document.getElementById('locationStatus').textContent = `Location error: ${error.message}`;
+      }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+    }
+
+    async function stopLocationSharing() {
+      if (locationWatchId !== null) {
+        navigator.geolocation.clearWatch(locationWatchId);
+        locationWatchId = null;
+      }
+      try {
+        await fetchJson('/api/agent/location', { method: 'DELETE' });
+        document.getElementById('locationStatus').textContent = 'Location sharing is off.';
+      } catch (error) {
+        document.getElementById('locationStatus').textContent = error.message;
+      }
+    }
+
+    async function logoutAgent() {
+      if (locationWatchId !== null) {
+        navigator.geolocation.clearWatch(locationWatchId);
+        locationWatchId = null;
+      }
+      try {
+        await fetchJson('/api/agent/logout', { method: 'POST' });
+      } catch (error) {
+        console.error('Agent logout failed:', error.message);
+      }
+      document.getElementById('agentControls').hidden = true;
+      document.getElementById('loginCard').hidden = false;
+      document.getElementById('taskList').innerHTML = '';
+    }
+
+    loadTasks().catch(() => {
+      document.getElementById('loginCard').hidden = false;
+    });
+  </script>
+  <div style="position:fixed; right:12px; bottom:12px; z-index:9999; display:flex; gap:8px; padding:7px; background:#fff; border:1px solid #dbe6f2; border-radius:999px; box-shadow:0 8px 24px rgba(13,46,86,.18);">
+    <a href="https://www.instagram.com/rajiv-singh-1x/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#833ab4; font-weight:800; padding:6px 8px;">Instagram</a>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#1877f2; font-weight:800; padding:6px 8px;">Facebook</a>
+  </div>
+</body>
+</html>

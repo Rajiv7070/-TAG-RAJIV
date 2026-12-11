@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Profile | Tag Rajiv</title>
+  <style>
+    :root {
+      --navy: #123b70;
+      --blue: #1769aa;
+      --sky: #eaf4ff;
+      --ink: #18324d;
+      --muted: #61758a;
+      --white: #fff;
+      --line: #dce8f4;
+      --green: #16834a;
+      --danger: #c53a3a;
+      --shadow: 0 12px 34px rgba(18, 59, 112, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      background: linear-gradient(180deg, #f7fbff 0%, #eff5ff 100%);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 0 18px 40px;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      color: var(--navy);
+      margin: 0;
+    }
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .field-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+    label {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    input, textarea, button {
+      font: inherit;
+    }
+    input, textarea {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+    button {
+      min-height: 48px;
+      background: var(--blue);
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 16px;
+    }
+    button.secondary {
+      background: #edf4fb;
+      color: var(--navy);
+    }
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .action-row button {
+      flex: 1;
+    }
+    .success {
+      background: #edfdf5;
+      border: 1px solid #bfead0;
+      color: var(--green);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-top: 18px;
+      font-weight: 600;
+    }
+    .error {
+      background: #fff1f1;
+      border: 1px solid #f4c2c2;
+      color: var(--danger);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-top: 18px;
+      font-weight: 600;
+    }
+    .profile-box {
+      background: #f8fbff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+    .profile-box h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+    }
+    .profile-box p {
+      margin: 8px 0;
+      color: var(--ink);
+    }
+    .link-row {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    @media (max-width: 760px) {
+      .panel-grid { grid-template-columns: 1fr; }
+      .header-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header-row">
+      <h1>Customer Profile</h1>
+      <a href="/customer-login">View customer bill</a>
+    </div>
+
+    <div class="panel-grid">
+      <div class="panel">
+        <h2>Create account</h2>
+        <p class="meta">Create your profile once, then use it for faster repeat orders and bill access.</p>
+
+        <form id="profileForm">
+          <div class="field-grid">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="field">
+              <label for="phone">Mobile number</label>
+              <input id="phone" name="phone" placeholder="10-digit mobile number" inputmode="numeric" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email (optional)</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" />
+            </div>
+
+            <div class="field">
+              <label for="address">Address</label>
+              <textarea id="address" name="address" placeholder="Enter your delivery address" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="password">Create password</label>
+              <input id="password" name="password" type="password" placeholder="Choose a password" required />
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="submit">Create profile</button>
+            <button type="button" class="secondary" onclick="document.getElementById('profileForm').reset()">Clear</button>
+          </div>
+        </form>
+
+        <div id="createStatus"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Sign in</h2>
+        <p class="meta">Use your saved mobile number and password to load your profile.</p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="loginPhone">Mobile number</label>
+            <input id="loginPhone" placeholder="10-digit mobile number" inputmode="numeric" />
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter your password" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" onclick="loginProfile()">Sign in</button>
+        </div>
+
+        <div id="loginStatus"></div>
+
+        <div id="profileCard" class="profile-box" style="display:none;">
+          <h3>Saved profile</h3>
+          <p><strong>Name:</strong> <span id="savedName">—</span></p>
+          <p><strong>Phone:</strong> <span id="savedPhone">—</span></p>
+          <p><strong>Email:</strong> <span id="savedEmail">—</span></p>
+          <p><strong>Address:</strong> <span id="savedAddress">—</span></p>
+          <div class="action-row">
+            <button type="button" onclick="window.location.href='/'">Shop now</button>
+            <button type="button" class="secondary" onclick="signOutProfile()">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="link-row">
+      <a href="/">Back to home</a>
+      <a href="/track">Track order</a>
+    </div>
+  </div>
+
+  <script>
+    function setStatus(elementId, type, message) {
+      const el = document.getElementById(elementId);
+      el.className = type === 'error' ? 'error' : 'success';
+      el.textContent = message;
+    }
+
+    document.getElementById('profileForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        password: document.getElementById('password').value
+      };
+
+      if (!payload.name || !payload.phone || !payload.address || !payload.password) {
+        setStatus('createStatus', 'error', 'Please complete all required fields.');
+        return;
+      }
+
+      if (!/^\d{10}$/.test(payload.phone.replace(/\D/g, ''))) {
+        setStatus('createStatus', 'error', 'Please enter a valid 10-digit mobile number.');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/customer/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Unable to create customer profile.');
+        }
+
+        localStorage.setItem('customerProfile', JSON.stringify(data.profile));
+        setStatus('createStatus', 'success', 'Profile saved. Your details are ready for checkout.');
+        document.getElementById('profileForm').reset();
+        renderProfile(data.profile);
+      } catch (error) {
+        setStatus('createStatus', 'error', error.message || 'Unable to create customer profile.');
+      }
+    });
+
+    async function loginProfile() {
+      const phone = document.getElementById('loginPhone').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      if (!phone || !password) {
+        setStatus('loginStatus', 'error', 'Phone number and password are required.');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/customer/profile/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, password })
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Login failed.');
+        }
+
+        localStorage.setItem('customerProfile', JSON.stringify(data.profile));
+        setStatus('loginStatus', 'success', 'Sign-in successful. Opening the shop...');
+        window.location.href = '/';
+      } catch (error) {
+        setStatus('loginStatus', 'error', error.message || 'Login failed.');
+      }
+    }
+
+    function renderProfile(profile) {
+      const card = document.getElementById('profileCard');
+      if (!profile) {
+        card.style.display = 'none';
+        return;
+      }
+
+      document.getElementById('savedName').textContent = profile.name || '—';
+      document.getElementById('savedPhone').textContent = profile.phone || '—';
+      document.getElementById('savedEmail').textContent = profile.email || '—';
+      document.getElementById('savedAddress').textContent = profile.address || '—';
+      card.style.display = 'block';
+    }
+
+    function signOutProfile() {
+      localStorage.removeItem('customerProfile');
+      renderProfile(null);
+      setStatus('loginStatus', 'success', 'You have signed out on this device.');
+    }
+
+    try {
+      renderProfile(JSON.parse(localStorage.getItem('customerProfile') || 'null'));
+    } catch (error) {
+      console.error('Failed to load saved customer profile:', error);
+    }
+  </script>
+  <div style="position:fixed; right:12px; bottom:12px; z-index:9999; display:flex; gap:8px; padding:7px; background:#fff; border:1px solid #dbe6f2; border-radius:999px; box-shadow:0 8px 24px rgba(13,46,86,.18);">
+    <a href="https://www.instagram.com/rajiv-singh-1x/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#833ab4; font-weight:800; padding:6px 8px;">Instagram</a>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#1877f2; font-weight:800; padding:6px 8px;">Facebook</a>
+  </div>
+</body>
+</html>

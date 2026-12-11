@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order | Tag Rajiv</title>
+  <style>
+    :root {
+      --navy: #123b70;
+      --blue: #1769aa;
+      --sky: #eaf4ff;
+      --ink: #18324d;
+      --muted: #61758a;
+      --white: #fff;
+      --line: #dce8f4;
+      --green: #16834a;
+      --gold: #f3b64d;
+      --danger: #c53a3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 48px auto;
+      padding: 0 20px 40px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 12px 34px rgba(18, 59, 112, 0.10);
+      padding: 24px;
+    }
+    h1 {
+      color: var(--navy);
+      font-size: clamp(30px, 4vw, 44px);
+      margin: 0 0 8px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    input, button, select {
+      font: inherit;
+    }
+    input {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+    }
+    button {
+      background: var(--blue);
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .status-tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+    .status-pending { background: #fff6d2; color: #996800; }
+    .status-confirmed { background: #eafbf0; color: var(--green); }
+    .status-preparing { background: #e4f0ff; color: var(--blue); }
+    .status-out_for_delivery { background: #f0e7ff; color: #5d3bab; }
+    .status-delivered { background: #dff8ee; color: #0d7f52; }
+    .status-cancelled { background: #fde9e9; color: var(--danger); }
+    .order-card {
+      background: #f8fbff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+    .meta { color: var(--muted); font-size: 13px; }
+    @media (max-width: 640px) {
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <h1>Track your order</h1>
+      <p class="meta">Enter your order ID or registered phone number to check current status.</p>
+
+      <div class="row">
+        <input id="query" type="text" placeholder="Order ID or mobile number" />
+        <button onclick="searchOrder()">Check</button>
+      </div>
+
+      <div id="result" class="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+
+    async function fetchJson(url) {
+      const response = await fetch(url, { headers: { 'Content-Type': 'application/json' } });
+      if (!response.ok) {
+        let message = 'Could not find the order.';
+        try {
+          const err = await response.json();
+          if (err && err.error) message = err.error;
+        } catch (e) {}
+        throw new Error(message);
+      }
+      return response.json();
+    }
+
+    function renderOrder(order) {
+      const tagClass = 'status-' + (order.status || 'pending');
+      const items = (order.items || []).map((item) => `${item.name || item.id} x${item.quantity || 1}`).join(', ') || 'No details';
+      document.getElementById('result').innerHTML = `
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div>
+              <strong>Order ID:</strong> ${order.id}<br>
+              <span class="meta">${new Date(order.createdAt).toLocaleString('en-IN')}</span>
+            </div>
+            <span class="status-tag ${tagClass}">${order.status || 'pending'}</span>
+          </div>
+          <p><strong>Customer:</strong> ${order.customerName}</p>
+          <p><strong>Phone:</strong> ${order.customerPhone}</p>
+          <p><strong>Address:</strong> ${order.customerAddress}</p>
+          <p><strong>Delivery:</strong> ${order.deliveryPreference} · ${order.deliveryZone || 'within_city'}</p>
+          <p><strong>Items:</strong> ${items}</p>
+          <p><strong>Payment:</strong> ${(order.paymentMethod || 'cash_on_delivery').replace(/_/g, ' ')}</p>
+          <p><strong>Payment status:</strong> ${(order.paymentStatus || 'due_on_delivery').replace(/_/g, ' ')}</p>
+          <p><strong>Delivery Charge:</strong> ${money(order.deliveryCharge || 0)}</p>
+          <p><strong>Final Total:</strong> ${money(order.total || 0)}</p>
+        </div>
+      `;
+    }
+
+    async function searchOrder() {
+      const query = document.getElementById('query').value.trim();
+      if (!query) {
+        alert('Please enter an order ID or phone number.');
+        return;
+      }
+
+      try {
+        const q = new URLSearchParams();
+        if (query.match(/^\d{10}$/)) q.append('phone', query);
+        else q.append('id', query);
+
+        const data = await fetchJson('/api/orders/track?' + q.toString());
+        if (!data || !data.length) {
+          document.getElementById('result').innerHTML = '<p class="meta">No order found matching this information.</p>';
+          return;
+        }
+        renderOrder(data[0]);
+      } catch (error) {
+        document.getElementById('result').innerHTML = '<p class="meta">' + error.message + '</p>';
+      }
+    }
+
+    document.getElementById('query').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') searchOrder();
+    });
+  </script>
+  <div style="position:fixed; right:12px; bottom:12px; z-index:9999; display:flex; gap:8px; padding:7px; background:#fff; border:1px solid #dbe6f2; border-radius:999px; box-shadow:0 8px 24px rgba(13,46,86,.18);">
+    <a href="https://www.instagram.com/rajiv-singh-1x/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#833ab4; font-weight:800; padding:6px 8px;">Instagram</a>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:#1877f2; font-weight:800; padding:6px 8px;">Facebook</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "tag-rajiv-dairy",
+  "version": "1.1.0",
+  "description": "Tag Rajiv dairy and fresh chicken full-stack e-commerce app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node server.js",
+    "dev:client": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "reset-admin-password": "node reset-admin-password.js",
+    "set-delivery-agent-pins": "node set-delivery-agent-pins.js"
+  },
+  "dependencies": {
+    "connect-mongo": "^4.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.7.3",
+    "mongodb-memory-server": "^10.1.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "vite": "^5.4.10"
+  }
+}
